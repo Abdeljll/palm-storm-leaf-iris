@@ -1,0 +1,41 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Adev — Centre informatique à Montréal",
+      "hasCanvas": false,
+      "bodyTextLen": 2928,
+      "bodyTextHash": "af14a87633090dae9a7a5aad7afc3577dbd8b0334262d992262be8f4ec6e1774",
+      "bodyTextPrefix": "Aller au contenu ADEV 09:36 MTL Services Atelier Réalisations Ta",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Adev — Centre informatique à Montréal",
+      "hasCanvas": false,
+      "bodyTextLen": 2857,
+      "bodyTextHash": "0a69f6b940e9fa9874b630f0635a64d86b4d5d87d39221abe8eda7329e14130f",
+      "bodyTextPrefix": "Aller au contenu ADEV 09:36 MTL FR EN ADEV · CENTRE INFORMATIQUE",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": true,
+  "baselineReasons": [
+    "desktop: body text replaced (similar length, page start changed)",
+    "mobile: body text replaced (similar length, page start changed)"
+  ]
+}
