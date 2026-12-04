@@ -1,10 +1,12 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { dict, type Lang } from "@/lib/content";
+import { extra } from "@/lib/extra";
 
 type Ctx = {
   lang: Lang;
   setLang: (lang: Lang) => void;
   t: (typeof dict)["fr"];
+  x: (typeof extra)["fr"];
 };
 
 const I18nContext = createContext<Ctx | null>(null);
@@ -28,7 +30,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <I18nContext.Provider value={{ lang, setLang, t: dict[lang] }}>{children}</I18nContext.Provider>
+    <I18nContext.Provider value={{ lang, setLang, t: dict[lang], x: extra[lang] }}>{children}</I18nContext.Provider>
   );
 }
 

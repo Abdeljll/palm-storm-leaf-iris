@@ -3,6 +3,7 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { Footer, Header, NotFoundPage, PageTransition, SkipLink } from "@/components/shell";
 import { I18nProvider } from "@/lib/i18n";
+import { CursorGlow, ScrollProgress, ThemeProvider, themeBootScript } from "@/components/fx";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
@@ -16,7 +17,7 @@ export const Route = createRootRoute({
         content:
           "Adev, centre informatique d'Abdelaziz Jalal à Montréal. Code, réseau et dépannage. Devis avant intervention.",
       },
-      { name: "theme-color", content: "#0B0D11" },
+      { name: "theme-color", content: "#070812" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
@@ -24,7 +25,7 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap",
       },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
@@ -40,18 +41,23 @@ function RootComponent() {
     <html lang="fr" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
       <body>
         <PreviewHostBridge />
         <AuthProvider>
-          <I18nProvider>
-            <SkipLink />
-            <Header />
-            <main id="contenu">
-              <PageTransition />
-            </main>
-            <Footer />
-          </I18nProvider>
+          <ThemeProvider>
+            <I18nProvider>
+              <ScrollProgress />
+              <CursorGlow />
+              <SkipLink />
+              <Header />
+              <main id="contenu" className="relative z-[1]">
+                <PageTransition />
+              </main>
+              <Footer />
+            </I18nProvider>
+          </ThemeProvider>
         </AuthProvider>
         <Scripts />
       </body>
